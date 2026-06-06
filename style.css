@@ -1,0 +1,359 @@
+/* --- Variables & Reset --- */
+:root {
+    --bg-dark: #0a0a0c;
+    --bg-card: #111116;
+    --neon-cyan: #00f3ff;
+    --neon-pink: #ff0055;
+    --text-main: #e2e8f0;
+    --text-muted: #8a99ad;
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none; /* Custom cursor override */
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-dark);
+    font-family: var(--font-body);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* --- Utilities & Background Layouts --- */
+.grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: 
+        linear-gradient(rgba(18, 18, 24, 0.7) 50%, transparent 50%),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 4px, 40px 40px, 40px 40px;
+    z-index: 999;
+    pointer-events: none;
+}
+
+/* Custom Interactive Cursor Element */
+.custom-cursor {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--neon-cyan);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 10000;
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+.custom-cursor.hovered {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 0, 85, 0.1);
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.6);
+}
+
+/* --- Header / Navigation --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 5%;
+    border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+    background: rgba(10, 10, 12, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+/* --- Typography / Interactive Components --- */
+.text-gradient {
+    background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.btn {
+    font-family: var(--font-display);
+    padding: 0.8rem 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: none;
+    clip-path: polygon(12% 0, 100% 0, 100% 75%, 88% 100%, 0 100%, 0 25%);
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--neon-cyan);
+    color: var(--bg-dark);
+}
+
+.btn-primary:hover {
+    background: var(--neon-pink);
+    box-shadow: 0 0 20px rgba(255, 0, 85, 0.6);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: #00ff66;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 8px #00ff66;
+}
+
+/* --- Hero Layout --- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 85vh;
+    padding: 0 5%;
+    gap: 4rem;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.cyber-badge {
+    font-family: var(--font-display);
+    color: var(--neon-cyan);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--neon-cyan);
+    padding-left: 10px;
+}
+
+.hero h1 {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.hero p {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.link-glow {
+    color: var(--neon-pink);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.link-glow:hover {
+    text-shadow: 0 0 10px var(--neon-pink);
+}
+
+/* Cyborg HUD Abstract Visual */
+.hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.cyborg-hud {
+    position: relative;
+    width: 320px;
+    height: 320px;
+}
+
+.hud-circle {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 243, 255, 0.3);
+}
+
+.ring-outer {
+    animation: spin 20s linear infinite;
+    border: 2px dashed var(--neon-cyan);
+}
+
+.ring-inner {
+    top: 30px; left: 30px; right: 30px; bottom: 30px;
+    border: 1px double var(--neon-pink);
+    animation: spin-reverse 10s linear infinite;
+}
+
+.hud-core {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.hud-data {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--text-main);
+    display: block;
+}
+
+.hud-label {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--neon-cyan);
+}
+
+/* Animated Scanline Matrix effect inside HUD */
+.scan-line {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(to bottom, transparent, var(--neon-cyan), transparent);
+    animation: scan 3s linear infinite;
+}
+
+/* --- Features Section Layout --- */
+.features {
+    padding: 6rem 5%;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    text-align: center;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    margin-bottom: 4rem;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2.5rem;
+    position: relative;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 243, 255, 0.4);
+    box-shadow: 0 10px 30px rgba(0, 243, 255, 0.05);
+}
+
+.card-corner {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--neon-pink);
+}
+.top-left { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+.bottom-right { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.card p {
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    padding: 3rem;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* --- Keyframe Animations --- */
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes spin-reverse { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+@keyframes scan { 0% { top: 0%; } 50% { top: 100%; } 100% { top: 0%; } }
+
+/* --- Responsive Breakpoints --- */
+@media (max-width: 968px) {
+    * { cursor: auto; } /* Disable custom cursor on touch viewports for UX stability */
+    .custom-cursor { display: none; }
+    
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 4rem;
+        gap: 3rem;
+    }
+    .hero-actions {
+        justify-content: center;
+    }
+    .hero h1 { font-size: 2.8rem; }
+    nav ul { display: none; } /* In production implementation, swap this for a burger toggle menu */
+}
